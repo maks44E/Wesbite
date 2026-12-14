@@ -1,0 +1,301 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Index.HTML</title>
+<link href="Style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+	<h1> Maksymilian Appelt's 180 IQ page</h1>
+	<img src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4ycCQaozmhBVKh85sGGQ-XcB9cmSkSpn50rxmJ1tMO05V0f-lxJj1Q4w:https://m.media-amazon.com/images/I/61iuCqIvCxL._AC_UF1000,1000_QL80_.jpg&s=10">
+
+	<canvas id="lightCanvas"></canvas>
+  <div class="overlay"></div>
+
+  <div class="hero-hud">
+    <h1>HYPER-PRISM</h1>
+    <p>Move Cursor &bull; Click to Detonate Pulse</p>
+  </div>
+
+  <div class="control-dock">
+    <button class="btn active" data-mode="cyber">Cyber Neon</button>
+    <button class="btn" data-mode="aurora">Solar Aurora</button>
+    <button class="btn" data-mode="hyper">Hyperdrive</button>
+    <button class="btn" id="burstBtn">Overcharge</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('lightCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const palettes = {
+      cyber: ['#00f5d4', '#00bbf9', '#9b5de5', '#f15bb5', '#fee440'],
+      aurora: ['#00ff87', '#60efff', '#0061ff', '#ff0f7b', '#f89b29'],
+      hyper: ['#ff0055', '#ffbe0b', '#fb5607', '#8338ec', '#3a86ff']
+    };
+
+    let currentMode = 'cyber';
+    let hueOffset = 0;
+
+    const pointer = {
+      x: width / 2,
+      y: height / 2,
+      active: false
+    };
+
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+      spawnTrail(pointer.x, pointer.y, 2);
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        pointer.x = e.touches[0].clientX;
+        pointer.y = e.touches[0].clientY;
+        pointer.active = true;
+        spawnTrail(pointer.x, pointer.y, 2);
+      }
+    });
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('btn')) {
+        createShockwave(e.clientX, e.clientY);
+      }
+    });
+
+    // Mode Buttons
+    document.querySelectorAll('.btn[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn[data-mode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        createShockwave(width / 2, height / 2);
+      });
+    });
+
+    document.getElementById('burstBtn').addEventListener('click', () => {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          createShockwave(
+            width * (0.2 + Math.random() * 0.6),
+            height * (0.2 + Math.random() * 0.6)
+          );
+        }, i * 120);
+      }
+    });
+
+    // Ambient Floating Light Orbs
+    class LightOrb {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.radius = Math.random() * 140 + 80;
+        this.vx = (Math.random() - 0.5) * 1.4;
+        this.vy = (Math.random() - 0.5) * 1.4;
+        this.colorIndex = Math.floor(Math.random() * 5);
+        this.pulseSpeed = Math.random() * 0.03 + 0.01;
+        this.phase = Math.random() * Math.PI * 2;
+      }
+
+      update() {
+        this.phase += this.pulseSpeed;
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < -this.radius) this.x = width + this.radius;
+        if (this.x > width + this.radius) this.x = -this.radius;
+        if (this.y < -this.radius) this.y = height + this.radius;
+        if (this.y > height + this.radius) this.y = -this.radius;
+      }
+
+      draw() {
+        const palette = palettes[currentMode];
+        const color = palette[this.colorIndex % palette.length];
+        const dynamicRadius = this.radius + Math.sin(this.phase) * 25;
+
+        const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, dynamicRadius);
+        grad.addColorStop(0, color + '55');
+        grad.addColorStop(0.5, color + '18');
+        grad.addColorStop(1, 'transparent');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, dynamicRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Interactive Sparks & Trails
+    class Spark {
+      constructor(x, y, speedMultiplier = 1) {
+        this.x = x;
+        this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (Math.random() * 3.5 + 1) * speedMultiplier;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.life = 1;
+        this.decay = Math.random() * 0.02 + 0.015;
+        this.size = Math.random() * 3.5 + 1.5;
+        const palette = palettes[currentMode];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vx *= 0.97;
+        this.vy *= 0.97;
+        this.life -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.life);
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = this.color;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Expanding Neon Shockwaves
+    class Shockwave {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = 10;
+        this.maxRadius = Math.max(width, height) * 0.45;
+        this.life = 1;
+        const palette = palettes[currentMode];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+
+      update() {
+        this.radius += 12;
+        this.life = 1 - this.radius / this.maxRadius;
+      }
+
+      draw() {
+        if (this.life <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = this.life * 0.8;
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 4 * this.life;
+        ctx.shadowBlur = 25;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    const orbs = Array.from({ length: 14 }, () => new LightOrb());
+    let sparks = [];
+    let shockwaves = [];
+
+    function spawnTrail(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        sparks.push(new Spark(x, y, 1));
+      }
+    }
+
+    function createShockwave(x, y) {
+      shockwaves.push(new Shockwave(x, y));
+      for (let i = 0; i < 36; i++) {
+        sparks.push(new Spark(x, y, 2.8));
+      }
+    }
+
+    // Constellation Light Web between nearby sparks
+    function drawEnergyWeb() {
+      const palette = palettes[currentMode];
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < sparks.length; i++) {
+        for (let j = i + 1; j < sparks.length; j++) {
+          const dx = sparks[i].x - sparks[j].x;
+          const dy = sparks[i].y - sparks[j].y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 95) {
+            ctx.save();
+            ctx.globalAlpha = (1 - dist / 95) * Math.min(sparks[i].life, sparks[j].life) * 0.6;
+            ctx.strokeStyle = palette[(i + j) % palette.length];
+            ctx.beginPath();
+            ctx.moveTo(sparks[i].x, sparks[i].y);
+            ctx.lineTo(sparks[j].x, sparks[j].y);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      // Motion trail fade
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(3, 3, 8, 0.22)';
+      ctx.fillRect(0, 0, width, height);
+
+      // Additive glow blending for vibrant light overlap
+      ctx.globalCompositeOperation = 'lighter';
+
+      orbs.forEach((orb) => {
+        orb.update();
+        orb.draw();
+      });
+
+      // Cursor Spotlight Glow
+      if (pointer.active) {
+        const palette = palettes[currentMode];
+        const activeColor = palette[Math.floor(hueOffset) % palette.length];
+        const spot = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 160);
+        spot.addColorStop(0, activeColor + '66');
+        spot.addColorStop(1, 'transparent');
+        ctx.fillStyle = spot;
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 160, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      drawEnergyWeb();
+
+      sparks = sparks.filter((s) => s.life > 0);
+      sparks.forEach((s) => {
+        s.update();
+        s.draw();
+      });
+
+      shockwaves = shockwaves.filter((w) => w.life > 0);
+      shockwaves.forEach((w) => {
+        w.update();
+        w.draw();
+      });
+
+      hueOffset += 0.02;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
