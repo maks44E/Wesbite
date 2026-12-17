@@ -1,301 +1,248 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Index.HTML</title>
-<link href="Style.css" rel="stylesheet" type="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maks's Appelt projects</title>
+<meta name="claude:search" content="A two-page personal portfolio website with a home page and a projects page, joined by buttons that move back and forth. Dark neon style with glowing cyan, purple and pink gradients and floating light orbs. The projects page shows a card for each project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05050d;--ink:#f2f4ff;--dim:#a9adc9;--cy:#22e4f0;--pu:#9b5cff;--pk:#ff3fa4;--card:#10101f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Orbitron,sans-serif;line-height:1.05;margin:0}
+.grad{background:linear-gradient(90deg,var(--cy),var(--pu),var(--pk),var(--cy));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:300% 0}}
+.btn{font:600 16px Outfit,sans-serif;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff10;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 22px #22e4f060}
+.btn:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.btn.main{background:linear-gradient(90deg,var(--cy),var(--pu));color:#05050d;border:0}
+.page[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-	<h1> Maksymilian Appelt's 180 IQ page</h1>
-	<img src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4ycCQaozmhBVKh85sGGQ-XcB9cmSkSpn50rxmJ1tMO05V0f-lxJj1Q4w:https://m.media-amazon.com/images/I/61iuCqIvCxL._AC_UF1000,1000_QL80_.jpg&s=10">
 
-	<canvas id="lightCanvas"></canvas>
-  <div class="overlay"></div>
-
-  <div class="hero-hud">
-    <h1>HYPER-PRISM</h1>
-    <p>Move Cursor &bull; Click to Detonate Pulse</p>
+<style>
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,40px);background:#05050dcc;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+nav b{font-family:Orbitron,sans-serif;font-size:15px}
+nav div{display:flex;gap:8px}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+nav .btn[aria-current=page]{background:linear-gradient(90deg,var(--cy),var(--pu));color:#05050d;border:0}
+</style>
+<nav>
+  <b class="grad">Maks's Appelt</b>
+  <div>
+    <button class="btn" data-go="home" id="nav-home">Home</button>
+    <button class="btn" data-go="projects" id="nav-projects">Projects</button>
   </div>
+</nav>
 
-  <div class="control-dock">
-    <button class="btn active" data-mode="cyber">Cyber Neon</button>
-    <button class="btn" data-mode="aurora">Solar Aurora</button>
-    <button class="btn" data-mode="hyper">Hyperdrive</button>
-    <button class="btn" id="burstBtn">Overcharge</button>
+<style>
+.hero{position:relative;min-height:calc(100vh - 69px);display:grid;place-items:center;text-align:center;padding:48px 20px;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 14s ease-in-out infinite alternate}
+.o1{width:42vmax;height:42vmax;background:var(--pu);left:-12vmax;top:-10vmax}
+.o2{width:34vmax;height:34vmax;background:var(--cy);right:-10vmax;bottom:-8vmax;animation-delay:-5s}
+.o3{width:22vmax;height:22vmax;background:var(--pk);left:45%;top:55%;animation-delay:-9s}
+@keyframes float{to{transform:translate(6vmax,-5vmax) scale(1.15)}}
+.hero>div{position:relative;max-width:820px}
+.hero h1{font-size:clamp(36px,7vw,72px);font-weight:900}
+.hero p{color:var(--dim);font-size:clamp(17px,2.2vw,21px);margin:22px auto 34px;max-width:36em}
+.stats{display:flex;justify-content:center;gap:clamp(20px,5vw,56px);margin-top:44px;flex-wrap:wrap}
+.stats strong{display:block;font:900 34px Orbitron,sans-serif;color:var(--cy)}
+.stats span{color:var(--dim);font-size:15px}
+</style>
+<section class="page" id="home">
+  <div class="hero">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+    <div>
+      <h1 class="grad">Maks's Appelt projects</h1>
+      <p>Welcome! This is where I put the apps and games I build. Hit the button to see everything I've made.</p>
+      <button class="btn main" data-go="projects" id="see-projects">See my projects →</button>
+      <div class="stats">
+        <div><strong id="count">0</strong><span>Projects</span></div>
+      </div>
+    </div>
   </div>
+</section>
 
-  <script>
-    const canvas = document.getElementById('lightCanvas');
-    const ctx = canvas.getContext('2d');
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 64px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.top h2{font-size:clamp(32px,5vw,48px)}
+.top p{color:var(--dim);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 40px -10px var(--c)}
+.art{height:140px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,var(--c),transparent 70%),#0b0b16;font:900 48px Orbitron,sans-serif;color:#fff;text-shadow:0 0 24px var(--c)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.play{display:flex;justify-content:center;padding:16px 0 0;background:radial-gradient(circle at 50% 20%,var(--c),transparent 70%),#0b0b16}
+.play{padding:16px 16px 0}
+.play iframe{max-width:100%;border:0;border-radius:14px;background:#000;box-shadow:0 0 30px -8px var(--c)}
+.cover{all:unset;position:relative;display:block;cursor:pointer;aspect-ratio:400/250;overflow:hidden}
+.cover svg{display:block;width:100%;height:100%;transition:transform .3s}
+.cover:hover svg{transform:scale(1.05)}
+.cover:focus-visible{outline:3px solid var(--cy);outline-offset:-3px}
+.cover span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 17px Outfit,sans-serif;padding:12px 24px;border-radius:999px;background:#05050dcc;color:#fff;border:2px solid #fff;opacity:0;transition:opacity .2s}
+.cover:hover span,.cover:focus-visible span{opacity:1}
+@media (hover:none){.cover span{opacity:1}}
+.card>div:not(.art):not(.play){padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--dim);font-size:15px;flex:1}
+.card a,.card span.soon{align-self:start;font-size:15px;min-height:44px}
+.card a{text-decoration:none}
+.soon{color:var(--dim);display:inline-flex;align-items:center}
+.back{margin-top:40px;text-align:center}
+</style>
+<section class="page" id="projects" hidden>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 class="grad">All my projects</h2>
+        <p>Click any project to play it right here on my website.</p>
+      </div>
+      <button class="btn" data-go="home" id="back-top">← Back to home</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="back"><button class="btn main" data-go="home" id="back-bottom">← Back to home</button></div>
+  </div>
+</section>
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+<style>
+#modal{position:fixed;inset:0;z-index:20;background:#05050de6;backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+.mbox{width:min(100%,820px);max-height:100%;display:flex;flex-direction:column;gap:12px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mhead h3{font-size:20px}
+.mhead div{display:flex;gap:8px}
+.mhead a{text-decoration:none;font-size:15px;min-height:44px}
+#m-frame{display:flex;justify-content:center;min-height:0}
+#m-frame iframe{border:0;border-radius:16px;background:#000;height:min(75vh,640px);max-width:100%;box-shadow:0 0 40px -6px var(--pu)}
+</style>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="mbox">
+    <div class="mhead">
+      <h3 class="grad" id="m-title"></h3>
+      <div>
+        <a class="btn" id="m-site" href="#" target="_blank" rel="noopener"></a>
+        <button class="btn main" id="m-close">✕ Close</button>
+      </div>
+    </div>
+    <div id="m-frame"></div>
+  </div>
+</div>
 
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
+<script>
+{
+  // ADD YOUR PROJECTS HERE: put each project's link in "link"
+  const projects = [
+    // {name: "Project name", about: "Short description", link: "https://...", embed: "https://.../embed", color: "#22e4f0"},
+    {name: "3 Favorite Foods", about: "Made in Code.org App Lab. Click to play it right here!",
+     link: "https://studio.code.org/projects/applab/4a333735-bf48-4c20-843e-e62666dcd5ab",
+     embed: "https://studio.code.org/projects/applab/4a333735-bf48-4c20-843e-e62666dcd5ab/embed",
+     color: "#22e4f0"},
+    {name: "Sun", about: "Made in Code.org App Lab. Click to play it right here!",
+     link: "https://studio.code.org/projects/applab/c9e3eca1-c50f-4b6a-b309-29507ab9863e",
+     embed: "https://studio.code.org/projects/applab/c9e3eca1-c50f-4b6a-b309-29507ab9863e/embed",
+     color: "#ff3fa4"},
+    {name: "Dragon Egg Hatchery", about: "Made in Code.org App Lab. Click to play it right here!",
+     link: "https://studio.code.org/projects/applab/31eb6763-3efd-43d7-bbde-b5fed1172070",
+     embed: "https://studio.code.org/projects/applab/31eb6763-3efd-43d7-bbde-b5fed1172070/embed",
+     color: "#9b5cff"},
+    {name: "Snake Game", about: "Made in Scratch. Click to play it right here!",
+     link: "https://scratch.mit.edu/projects/1374473665/",
+     embed: "https://scratch.mit.edu/projects/1374473665/embed",
+     w: 485, h: 402, color: "#3ddc84"},
+    {name: "Fast Food Nutrition", about: "Made in Code.org App Lab. Click to play it right here!",
+     link: "https://studio.code.org/projects/applab/be5ace80-76ff-46b2-9a87-4c9ace0215cf",
+     embed: "https://studio.code.org/projects/applab/be5ace80-76ff-46b2-9a87-4c9ace0215cf/embed",
+     color: "#ff9f1c"},
+  ];
 
-    const palettes = {
-      cyber: ['#00f5d4', '#00bbf9', '#9b5de5', '#f15bb5', '#fee440'],
-      aurora: ['#00ff87', '#60efff', '#0061ff', '#ff0f7b', '#f89b29'],
-      hyper: ['#ff0055', '#ffbe0b', '#fb5607', '#8338ec', '#3a86ff']
-    };
+  // Cover art for each project (drawn pictures)
+  const covers = {
+    "3 Favorite Foods": `<rect width="400" height="250" fill="#ff8a1f"/><circle cx="200" cy="150" r="112" fill="#fff4e0"/><circle cx="200" cy="150" r="92" fill="#fff"/>
+      <path d="M118 150h60M118 150c0-26 60-26 60 0z" fill="#e0952f"/><rect x="118" y="148" width="60" height="8" rx="3" fill="#5a2f14"/><rect x="116" y="143" width="64" height="5" rx="2" fill="#4cc552"/><path d="M118 156h60c0 14-60 14-60 0z" fill="#e0952f"/>
+      <path d="M200 92l34 78h-68z" fill="#ffd24a"/><path d="M200 92l34 78h-68z" fill="none" stroke="#e08a2a" stroke-width="6"/><circle cx="196" cy="130" r="7" fill="#d93a2b"/><circle cx="210" cy="152" r="7" fill="#d93a2b"/><circle cx="188" cy="157" r="6" fill="#d93a2b"/>
+      <path d="M232 148l18 40 18-40z" fill="#d9a25f"/><circle cx="242" cy="138" r="14" fill="#ff7eb6"/><circle cx="258" cy="138" r="14" fill="#7ee0ff"/><circle cx="250" cy="126" r="14" fill="#fff2a8"/>`,
+    "Sun": `<rect width="400" height="250" fill="#1b2a6b"/><rect y="170" width="400" height="80" fill="#2f4aa8"/><circle cx="60" cy="40" r="2" fill="#fff"/><circle cx="340" cy="30" r="2" fill="#fff"/><circle cx="300" cy="70" r="1.5" fill="#fff"/><circle cx="90" cy="90" r="1.5" fill="#fff"/>
+      <g stroke="#ffb703" stroke-width="10" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${200+Math.cos(a)*78}" y1="${120+Math.sin(a)*78}" x2="${200+Math.cos(a)*108}" y2="${120+Math.sin(a)*108}"/>`}).join('')}</g>
+      <circle cx="200" cy="120" r="64" fill="#ffd23f"/><circle cx="200" cy="120" r="64" fill="none" stroke="#ff9f1c" stroke-width="6"/><circle cx="182" cy="112" r="6" fill="#5a3200"/><circle cx="218" cy="112" r="6" fill="#5a3200"/><path d="M180 136q20 18 40 0" fill="none" stroke="#5a3200" stroke-width="5" stroke-linecap="round"/>`,
+    "Dragon Egg Hatchery": `<rect width="400" height="250" fill="#2a0f4a"/><ellipse cx="200" cy="225" rx="150" ry="30" fill="#4a1d7a"/>
+      <path d="M120 230q-10-60 20-60q-5 40 20 60z M260 230q30-50 20-70q30 30 0 70z" fill="#ff6b1a"/><path d="M135 230q0-30 12-35q0 25 12 35z M268 230q15-30 12-45q15 20 0 45z" fill="#ffd23f"/>
+      <ellipse cx="200" cy="140" rx="62" ry="82" fill="#3ddc84"/><ellipse cx="200" cy="140" rx="62" ry="82" fill="none" stroke="#1f8f52" stroke-width="6"/>
+      <circle cx="178" cy="100" r="9" fill="#1f8f52"/><circle cx="220" cy="128" r="12" fill="#1f8f52"/><circle cx="185" cy="170" r="10" fill="#1f8f52"/><circle cx="225" cy="190" r="7" fill="#1f8f52"/>
+      <path d="M150 120l18 12 12-14 14 16 16-12 14 14 18-10" fill="none" stroke="#fff6c2" stroke-width="5" stroke-linejoin="round"/>`,
+    "Snake Game": `<rect width="400" height="250" fill="#a7d948"/>${Array.from({length:10},(_,x)=>Array.from({length:7},(_,y)=>(x+y)%2?`<rect x="${x*40}" y="${y*40-5}" width="40" height="40" fill="#8ecc39"/>`:'').join('')).join('')}
+      <path d="M60 195H180V115H300V75" fill="none" stroke="#3a66d6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="300" cy="75" r="22" fill="#4a7bf0"/><circle cx="292" cy="66" r="6" fill="#fff"/><circle cx="308" cy="66" r="6" fill="#fff"/><circle cx="293" cy="67" r="3" fill="#111"/><circle cx="309" cy="67" r="3" fill="#111"/><path d="M300 52v-12m0 0l-6-6m6 6l6-6" stroke="#e8343a" stroke-width="3" fill="none"/>
+      <circle cx="340" cy="200" r="18" fill="#e8343a"/><path d="M340 182q4-10 12-10" stroke="#5a3a1a" stroke-width="4" fill="none"/><ellipse cx="350" cy="178" rx="8" ry="4" fill="#3c9a2a"/>`
+  ,
+    "Fast Food Nutrition": `<rect width="400" height="250" fill="#e63946"/><rect y="200" width="400" height="50" fill="#c1121f"/>
+      <path d="M70 120h70l-10 95h-50z" fill="#ffd23f"/>${[78,90,102,114,126].map((x,i)=>`<rect x="${x}" y="${70+(i%2)*12}" width="9" height="60" rx="2" fill="#ffc300"/>`).join('')}<path d="M70 120h70l-10 95h-50z" fill="#ffd23f"/><path d="M93 150l12 14 12-14" stroke="#e63946" stroke-width="6" fill="none"/>
+      <path d="M160 150c0-40 90-40 90 0z" fill="#e0952f"/><rect x="156" y="148" width="98" height="12" rx="5" fill="#5a2f14"/><rect x="154" y="142" width="102" height="7" rx="3" fill="#4cc552"/><rect x="158" y="160" width="94" height="6" fill="#ffd23f"/><path d="M160 166h90c0 20-90 20-90 0z" fill="#e0952f"/>
+      <rect x="270" y="40" width="100" height="160" rx="6" fill="#fff"/><rect x="280" y="52" width="80" height="12" fill="#111"/>${[78,98,118,138,158,178].map((y,i)=>`<rect x="280" y="${y}" width="${[70,50,64,40,58,46][i]}" height="7" fill="#999"/><rect x="280" y="${y+12}" width="80" height="2" fill="#111"/>`).join('')}`
+  };
 
-    let currentMode = 'cyber';
-    let hueOffset = 0;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const initials = n => n.replace(/[^A-Za-z0-9 ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w => w[0].toUpperCase()).join('');
 
-    const pointer = {
-      x: width / 2,
-      y: height / 2,
-      active: false
-    };
+  document.getElementById('grid').innerHTML = projects.map((p, i) => `
+    <article class="card" style="--c:${esc(p.color)}">
+      ${covers[p.name] ? `<button class="cover" data-i="${i}" aria-label="Play ${esc(p.name)}"><svg viewBox="0 0 400 250" aria-hidden="true">${covers[p.name]}</svg>${p.embed ? '<span>▶ Play</span>' : ''}</button>`
+                       : p.embed ? `<button class="cover" data-i="${i}" aria-label="Play ${esc(p.name)}"><div class="art" style="height:100%">${esc(initials(p.name))}</div><span>▶ Play</span></button>`
+                       : `<div class="art">${esc(initials(p.name))}</div>`}
+      <div>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.about)}</p>
+        ${p.embed ? `<button class="btn main open" data-i="${i}">Open project</button>`
+                 : `<span class="soon">Link coming soon</span>`}
+      </div>
+    </article>`).join('') || '<p style="color:var(--dim);grid-column:1/-1;text-align:center;padding:48px 0">Projects coming soon!</p>';
+  document.getElementById('count').textContent = projects.length;
 
-    window.addEventListener('mousemove', (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
-      spawnTrail(pointer.x, pointer.y, 2);
-    });
+  // Open a project inside the website (big pop-up window)
+  const modal = document.getElementById('modal');
+  const openProject = p => {
+    const w = +p.w || 392, h = +p.h || 620;
+    document.getElementById('m-title').textContent = p.name;
+    const site = document.getElementById('m-site');
+    site.href = p.link;
+    site.textContent = p.link.includes('scratch') ? 'Open on Scratch ↗' : 'Open on Code.org ↗';
+    document.getElementById('m-frame').innerHTML =
+      `<iframe src="${esc(p.embed)}" title="${esc(p.name)}" allowfullscreen style="aspect-ratio:${w}/${h}"></iframe>`;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('m-close').focus();
+  };
+  const closeProject = () => {
+    modal.hidden = true;
+    document.getElementById('m-frame').innerHTML = '';
+    document.body.style.overflow = '';
+  };
+  document.getElementById('grid').addEventListener('click', e => {
+    const b = e.target.closest('.cover,.open');
+    const p = b && projects[b.dataset.i];
+    if (p && p.embed) openProject(p);
+  });
+  document.getElementById('m-close').addEventListener('click', closeProject);
+  modal.addEventListener('click', e => { if (e.target === modal) closeProject(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeProject(); });
 
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        pointer.x = e.touches[0].clientX;
-        pointer.y = e.touches[0].clientY;
-        pointer.active = true;
-        spawnTrail(pointer.x, pointer.y, 2);
-      }
-    });
-
-    window.addEventListener('click', (e) => {
-      if (!e.target.classList.contains('btn')) {
-        createShockwave(e.clientX, e.clientY);
-      }
-    });
-
-    // Mode Buttons
-    document.querySelectorAll('.btn[data-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.btn[data-mode]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentMode = btn.dataset.mode;
-        createShockwave(width / 2, height / 2);
-      });
-    });
-
-    document.getElementById('burstBtn').addEventListener('click', () => {
-      for (let i = 0; i < 5; i++) {
-        setTimeout(() => {
-          createShockwave(
-            width * (0.2 + Math.random() * 0.6),
-            height * (0.2 + Math.random() * 0.6)
-          );
-        }, i * 120);
-      }
-    });
-
-    // Ambient Floating Light Orbs
-    class LightOrb {
-      constructor() {
-        this.reset();
-      }
-
-      reset() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.radius = Math.random() * 140 + 80;
-        this.vx = (Math.random() - 0.5) * 1.4;
-        this.vy = (Math.random() - 0.5) * 1.4;
-        this.colorIndex = Math.floor(Math.random() * 5);
-        this.pulseSpeed = Math.random() * 0.03 + 0.01;
-        this.phase = Math.random() * Math.PI * 2;
-      }
-
-      update() {
-        this.phase += this.pulseSpeed;
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < -this.radius) this.x = width + this.radius;
-        if (this.x > width + this.radius) this.x = -this.radius;
-        if (this.y < -this.radius) this.y = height + this.radius;
-        if (this.y > height + this.radius) this.y = -this.radius;
-      }
-
-      draw() {
-        const palette = palettes[currentMode];
-        const color = palette[this.colorIndex % palette.length];
-        const dynamicRadius = this.radius + Math.sin(this.phase) * 25;
-
-        const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, dynamicRadius);
-        grad.addColorStop(0, color + '55');
-        grad.addColorStop(0.5, color + '18');
-        grad.addColorStop(1, 'transparent');
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, dynamicRadius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Interactive Sparks & Trails
-    class Spark {
-      constructor(x, y, speedMultiplier = 1) {
-        this.x = x;
-        this.y = y;
-        const angle = Math.random() * Math.PI * 2;
-        const speed = (Math.random() * 3.5 + 1) * speedMultiplier;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
-        this.life = 1;
-        this.decay = Math.random() * 0.02 + 0.015;
-        this.size = Math.random() * 3.5 + 1.5;
-        const palette = palettes[currentMode];
-        this.color = palette[Math.floor(Math.random() * palette.length)];
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.vx *= 0.97;
-        this.vy *= 0.97;
-        this.life -= this.decay;
-      }
-
-      draw() {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, this.life);
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = this.color;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    // Expanding Neon Shockwaves
-    class Shockwave {
-      constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.radius = 10;
-        this.maxRadius = Math.max(width, height) * 0.45;
-        this.life = 1;
-        const palette = palettes[currentMode];
-        this.color = palette[Math.floor(Math.random() * palette.length)];
-      }
-
-      update() {
-        this.radius += 12;
-        this.life = 1 - this.radius / this.maxRadius;
-      }
-
-      draw() {
-        if (this.life <= 0) return;
-        ctx.save();
-        ctx.globalAlpha = this.life * 0.8;
-        ctx.strokeStyle = this.color;
-        ctx.lineWidth = 4 * this.life;
-        ctx.shadowBlur = 25;
-        ctx.shadowColor = this.color;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    const orbs = Array.from({ length: 14 }, () => new LightOrb());
-    let sparks = [];
-    let shockwaves = [];
-
-    function spawnTrail(x, y, count) {
-      for (let i = 0; i < count; i++) {
-        sparks.push(new Spark(x, y, 1));
-      }
-    }
-
-    function createShockwave(x, y) {
-      shockwaves.push(new Shockwave(x, y));
-      for (let i = 0; i < 36; i++) {
-        sparks.push(new Spark(x, y, 2.8));
-      }
-    }
-
-    // Constellation Light Web between nearby sparks
-    function drawEnergyWeb() {
-      const palette = palettes[currentMode];
-      ctx.lineWidth = 0.8;
-      for (let i = 0; i < sparks.length; i++) {
-        for (let j = i + 1; j < sparks.length; j++) {
-          const dx = sparks[i].x - sparks[j].x;
-          const dy = sparks[i].y - sparks[j].y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist < 95) {
-            ctx.save();
-            ctx.globalAlpha = (1 - dist / 95) * Math.min(sparks[i].life, sparks[j].life) * 0.6;
-            ctx.strokeStyle = palette[(i + j) % palette.length];
-            ctx.beginPath();
-            ctx.moveTo(sparks[i].x, sparks[i].y);
-            ctx.lineTo(sparks[j].x, sparks[j].y);
-            ctx.stroke();
-            ctx.restore();
-          }
-        }
-      }
-    }
-
-    function animate() {
-      // Motion trail fade
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = 'rgba(3, 3, 8, 0.22)';
-      ctx.fillRect(0, 0, width, height);
-
-      // Additive glow blending for vibrant light overlap
-      ctx.globalCompositeOperation = 'lighter';
-
-      orbs.forEach((orb) => {
-        orb.update();
-        orb.draw();
-      });
-
-      // Cursor Spotlight Glow
-      if (pointer.active) {
-        const palette = palettes[currentMode];
-        const activeColor = palette[Math.floor(hueOffset) % palette.length];
-        const spot = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 160);
-        spot.addColorStop(0, activeColor + '66');
-        spot.addColorStop(1, 'transparent');
-        ctx.fillStyle = spot;
-        ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, 160, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      drawEnergyWeb();
-
-      sparks = sparks.filter((s) => s.life > 0);
-      sparks.forEach((s) => {
-        s.update();
-        s.draw();
-      });
-
-      shockwaves = shockwaves.filter((w) => w.life > 0);
-      shockwaves.forEach((w) => {
-        w.update();
-        w.draw();
-      });
-
-      hueOffset += 0.02;
-      requestAnimationFrame(animate);
-    }
-
-    animate();
-  </script>
+  const show = () => {
+    const page = location.hash === '#projects' ? 'projects' : 'home';
+    document.getElementById('home').hidden = page !== 'home';
+    document.getElementById('projects').hidden = page !== 'projects';
+    for (const b of document.querySelectorAll('nav [data-go]'))
+      b.dataset.go === page ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current');
+    scrollTo(0, 0);
+  };
+  for (const b of document.querySelectorAll('[data-go]'))
+    b.addEventListener('click', () => { location.hash = b.dataset.go; });
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
 </body>
 </html>
